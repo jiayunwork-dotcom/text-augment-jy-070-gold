@@ -1,0 +1,46 @@
+input:
+    path: test_input.txt
+    format: txt
+    text_col: text
+    label_col: label
+    has_header: false
+output:
+    path: chain_output.json
+    format: json
+augment:
+    num_augments: 3
+    target_augments: 3
+    enable_exact_count: false
+    max_attempts: 10
+    strategy_mode: chain
+    strategy_chain:
+        - name: synonym_replace
+          parameters:
+            replace_ratio: 0.3
+        - name: random_swap
+          parameters:
+            swap_count: 1
+    strategies:
+        - name: synonym_replace
+          weight: 1
+          parameters:
+            replace_ratio: 0.2
+    language: auto
+deduplication:
+    enable: true
+    remove_exact: true
+    remove_punct_space: true
+    min_difference: 0.05
+validation:
+    enable_similarity: true
+    similarity_threshold: 0.5
+    enable_perplexity: false
+    max_perplexity: 100
+    enable_length_check: true
+    max_length_ratio: 0.3
+parallel:
+    num_workers: 1
+checkpoint:
+    enable: false
+    path: checkpoint.json
+    interval: 100
