@@ -68,7 +68,7 @@ func (r *ReportGenerator) CalculateDistinctN(texts []string, n int) float64 {
 		if len(runes) < n {
 			continue
 		}
-		for i := 0; i < len(runes)-n; i++ {
+		for i := 0; i <= len(runes)-n; i++ {
 			ngram := string(runes[i : i+n])
 			ngrams[ngram] = true
 			totalNgrams++
